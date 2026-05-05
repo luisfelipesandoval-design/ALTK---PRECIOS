@@ -1,39 +1,12 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cotizador Luis Sandoval</title>
-    <style>
-        body { font-family: sans-serif; background: #0f172a; color: white; padding: 20px; text-align: center; }
-        .card { background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 20px; max-width: 500px; margin: auto; }
-        .price { font-size: 2rem; color: #ff8c00; margin: 20px 0; }
-        input[type=range] { width: 100%; accent-color: #ff8c00; }
-        .btn { background: #25d366; color: white; border: none; padding: 15px; border-radius: 10px; cursor: pointer; width: 100%; font-weight: bold; }
-    </style>
-</head>
-<body>
-    <div class="card">
-        <h2>Cotizador de Video</h2>
-        <p>Ajusta la duración (1-30 min)</p>
-        <input type="range" id="slider" min="1" max="30" value="1" oninput="calc()">
-        <p>Minutos: <span id="mins">1</span> (Mult: x<span id="mult">1.0</span>)</p>
-        <div class="price">S/ <span id="total">5.00</span></div>
-        <button class="btn" onclick="enviar()">Solicitar por WhatsApp</button>
-    </div>
-
-    <script>
-        function calc() {
-            const m = document.getElementById('slider').value;
-            const factor = (1 + (m - 1) * (1 / 29)).toFixed(2);
-            document.getElementById('mins').innerText = m;
-            document.getElementById('mult').innerText = factor;
-            document.getElementById('total').innerText = (5 * factor).toFixed(2);
-        }
-        function enviar() {
-            const t = document.getElementById('total').innerText;
-            window.open(`https://wa.me/51915789491?text=Hola Luis, mi cotización es de S/ ${t}`);
-        }
-    </script>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
