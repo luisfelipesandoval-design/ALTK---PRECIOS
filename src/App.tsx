@@ -41,10 +41,9 @@ export default function App() {
   });
 
   const [thumbnailConfig, setThumbnailConfig] = useState<ThumbnailConfigState>({
-    iaCalidad: [],
-    composicionArte: [],
-    entregaLogistica: [],
-    revisiones: 1,
+    packageId: 'starter',
+    extraRevisiones: 0,
+    deliveryTime: '5-days',
     promoCode: '',
   });
 

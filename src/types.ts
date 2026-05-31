@@ -26,10 +26,9 @@ export interface ConfigState {
 }
 
 export interface ThumbnailConfigState {
-  iaCalidad: string[];
-  composicionArte: string[];
-  entregaLogistica: string[];
-  revisiones: number;
+  packageId: string;
+  extraRevisiones: number;
+  deliveryTime: '5-days' | '4-days' | '3-days' | '2-days' | '1-day';
   promoCode: string;
 }
 
@@ -47,24 +46,6 @@ export interface WebConfigState {
   promoCode: string;
 }
 
-export const IA_CALIDAD_THUMBNAIL: Option[] = [
-  { id: 'upscaling', name: 'IA Upscaling 4K', price: 2, description: 'Transformamos tu captura borrosa en una imagen cristalina mediante IA.' },
-  { id: 'recorte', name: 'Recorte de Sujeto', price: 2, description: 'Extracción precisa del protagonista con bordes o sombras.' },
-  { id: 'retoque', name: 'Retoque de Rostro', price: 2, description: 'Iluminación, enfoque en ojos y suavizado de piel profesional.' },
-  { id: 'iluminacion', name: 'Iluminación Pro', price: 2, description: 'Balance dinámico de sombras y luces para mayor realismo.' },
-];
-
-export const COMPOSICION_THUMBNAIL: Option[] = [
-  { id: 'premium', name: 'Composición Premium', price: 5, description: 'Capas avanzadas, tipografías de autor y jerarquía visual de alto impacto.' },
-  { id: 'fondo', name: 'Fondo Personalizado', price: 4, description: 'Creación de escenario digital o uso de Generative Fill.' },
-  { id: 'enfasis', name: 'Elementos de Énfasis', price: 3, description: 'Flechas, círculos, emojis 3D o iconos que dirigen la mirada.' },
-];
-
-export const LOGISTICA_THUMBNAIL: Option[] = [
-  { id: 'variante', name: 'Variante A/B', price: 8, description: 'Entrega de dos versiones para testear cuál genera más clics.' },
-  { id: 'editable', name: 'Archivo Editable', price: 10, description: 'Enlace de Canva o fuente original para cambios futuros.' },
-];
-
 export interface ThumbnailPackage {
   id: string;
   name: string;
@@ -75,45 +56,36 @@ export interface ThumbnailPackage {
 
 export const THUMBNAIL_PACKAGES: ThumbnailPackage[] = [
   {
-    id: 'gaming',
-    name: 'Pack Gaming',
-    price: 15,
-    description: 'Miniatura explosiva estilo pro-gaming.',
+    id: 'starter',
+    name: 'Paquete Starter',
+    price: 0,
+    description: 'Una miniatura terminada con diseño profesional, sin variantes ni revisiones extra. Entrega estándar de 5 días.',
     config: {
-      iaCalidad: ['recorte'],
-      composicionArte: ['premium', 'enfasis'],
-      revisiones: 1
+      packageId: 'starter',
+      extraRevisiones: 0,
+      deliveryTime: '5-days'
     }
   },
   {
-    id: 'educativo',
-    name: 'Pack Educativo',
-    price: 13,
-    description: 'Limpio y profesional para tutoriales o cursos.',
+    id: 'creator',
+    name: 'Paquete Creator',
+    price: 8,
+    description: 'La misma miniatura con dos variantes para elegir y dos revisiones incluidas. Entrega estándar de 4 días.',
     config: {
-      composicionArte: ['premium', 'enfasis'],
-      revisiones: 1
+      packageId: 'creator',
+      extraRevisiones: 0,
+      deliveryTime: '4-days'
     }
   },
   {
-    id: 'tops',
-    name: 'Pack Tops',
-    price: 14,
-    description: 'Diseño optimizado para listas y curiosidades.',
+    id: 'viral',
+    name: 'Paquete Viral',
+    price: 12,
+    description: 'Todo lo del paquete Creator más el archivo fuente editable. Entrega estándar de 3 días.',
     config: {
-      iaCalidad: ['upscaling'],
-      composicionArte: ['fondo', 'enfasis'],
-      revisiones: 1
-    }
-  },
-  {
-    id: 'vlog',
-    name: 'Pack Vlog',
-    price: 9,
-    description: 'Resalta tu personalidad en cada aventura.',
-    config: {
-      iaCalidad: ['retoque', 'upscaling'],
-      revisiones: 1
+      packageId: 'viral',
+      extraRevisiones: 0,
+      deliveryTime: '3-days'
     }
   }
 ];

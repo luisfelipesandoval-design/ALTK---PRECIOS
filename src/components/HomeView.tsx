@@ -9,9 +9,10 @@ interface ServiceCardProps {
   onClick: () => void;
   color: string;
   isCustom?: boolean;
+  badge?: string;
 }
 
-const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, icon, onClick, color, isCustom }) => {
+const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, icon, onClick, color, isCustom, badge }) => {
   const glowColors: Record<string, string> = {
     'primary': 'rgba(129, 138, 248, 0.4)',
     'secondary': 'rgba(245, 158, 11, 0.4)',
@@ -28,6 +29,11 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, icon, onC
         isCustom ? 'border-purple-500/50 shadow-[0_0_20px_rgba(168,85,247,0.1)]' : 'border-outline'
       }`}
     >
+      {badge && (
+        <div className="absolute top-4 right-4 bg-gradient-to-r from-red-500 to-orange-500 text-white font-black text-[9px] tracking-widest px-3 py-1 rounded-full uppercase shadow-[0_0_15px_rgba(239,68,68,0.5)] z-20 animate-pulse border border-white/20">
+          {badge}
+        </div>
+      )}
       <div className={`absolute top-0 right-0 w-32 h-32 bg-${color}/10 rounded-full blur-3xl -mr-16 -mt-16 group-hover:bg-${color}/20 transition-colors`} />
       <div className="relative z-10 flex flex-col h-full gap-6">
         <div className={`w-14 h-14 bg-surface border border-outline rounded-2xl flex items-center justify-center text-${color} shadow-sm group-hover:bg-${color} group-hover:text-white transition-all duration-500`}>
@@ -83,6 +89,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectService }) => {
           icon={<Zap className="w-7 h-7" />}
           onClick={() => onSelectService('thumbnail')}
           color="secondary"
+          badge="100% GRATIS"
         />
         <ServiceCard
           title="Interfaz Web"
